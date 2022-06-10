@@ -29,3 +29,5 @@ medium값이 없으므로 드래그시 바로 맨위로 위치하게 된다.
 ### 참고자료
 
 https://www.youtube.com/watch?v=thT00pe9epg
+
+(2:40)
