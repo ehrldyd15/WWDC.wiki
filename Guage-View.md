@@ -1,4 +1,4 @@
-# Gauge View
+# Guage View
 
 ### 참고자료
 
