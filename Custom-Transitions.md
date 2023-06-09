@@ -8,6 +8,8 @@
 
 <img width="1350" alt="스크린샷 2023-06-09 오전 10 59 18" src="https://github.com/ehrldyd15/WWDC/assets/46097621/839bb7de-10b0-4d27-bb0e-3ee5bf1bf9a3">
 
+이것이 핵심이다. 뷰의 핵심은 3가지다. 상황에 맞게 애니메이션을 실행해주면 된다. 아래에서는 willAppear를 통하여 뷰가 나타날떄 애니메이션을 작동해준다.
+
 <img width="1343" alt="스크린샷 2023-06-09 오전 10 59 53" src="https://github.com/ehrldyd15/WWDC/assets/46097621/8ef54087-4463-45fe-9831-014dc1814c3b">
 
 <img width="1340" alt="스크린샷 2023-06-09 오전 11 00 29" src="https://github.com/ehrldyd15/WWDC/assets/46097621/40d3faa7-cbcc-4fb0-859a-7822a1700699">
