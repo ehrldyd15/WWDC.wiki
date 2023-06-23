@@ -67,3 +67,5 @@ Avatar의 includesBackground 매개변수에 vibrant가 아닐때는 false로 �
 **참고자료** 
 
 https://ios-development.tistory.com/1401
+
+https://developer.apple.com/wwdc23/10027
