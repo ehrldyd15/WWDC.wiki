@@ -105,3 +105,5 @@ cf) 삭제할경우 context.delete(myTrip)
 **참고 자료**
 
 https://ios-development.tistory.com/1403
+
+https://developer.apple.com/videos/play/wwdc2023/10187/
