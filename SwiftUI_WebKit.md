@@ -165,17 +165,137 @@ Observing page properties / Evaluating JavaScript / Navigation policies 등등
 
 ### Evaluating JavaScript
 
+위의 일반적인 표준 속성이 아닌 페이지로부터 특정 정보를 받고 싶다면
 
+새로운 callJavaScrip API를 사용하면 javaScrip를 통하여 직접 웹페이지와 통신이 가능하다.
 
+![스크린샷 2025-06-25 오후 1 00 49](https://github.com/user-attachments/assets/10b726c9-c976-4a3e-851a-1eafe51baa23)
 
+일반적인 javaScript 코드를 작성하여 전달하면 된다.
 
+javaScript의 반환 유형은 선택사항인 Any값이다. 따라서 적절한 타입으로 캐스팅 한다.
 
+![스크린샷 2025-06-25 오후 1 02 27](https://github.com/user-attachments/assets/7421ae46-740e-43fe-bda0-91efa2f1c5a0)
 
+이 방법으로 페이지의 HTML을 사용하고 각 섹션의 ID와 제목을 모두 가져와 parseSections 함수를 간단하게 구현할 수 있다.
 
+또한, 결과를 쉽게 처리할 수 있도록 섹션 구조체 배열로 변환한다.
 
+### Navigation policies
 
+앱에서 웹 콘텐츠 내 탐색이 내가 원하는 방식으로 작동하도록 맞춤형 탐색 정책을 구현할 수 있다.
 
+이를 위해 WebPage.NavigationDeciding을 준수하는 새 NavigationDecider 유형을 만들어보자
 
+URL에 따라 탐색 허용 여부를 결정하기 위해 탐색 액션에 대한 정책을 지정한다.
+
+![스크린샷 2025-06-25 오후 1 18 07](https://github.com/user-attachments/assets/c862a5db-6c95-4888-89ad-98a87dd9056c)
+
+위 함수는 탐색에 사용되는 NavigationAction과 요청에 따라 조정할 수 있는 NavigationPreferences를 제공한다.
+
+![스크린샷 2025-06-25 오후 1 19 15](https://github.com/user-attachments/assets/7815a030-2a56-4c18-a1a9-ad5e87ce6d9e)
+
+URL 스키마가 lakes이거나 호스트가 lakes.apple.com이면 링크가 외부링크가 아닌 앱의 일부이므로 탐색을 허용한다.
+
+![스크린샷 2025-06-25 오후 1 21 12](https://github.com/user-attachments/assets/15c8fe64-7a00-4c0f-9ed8-4c50b18c8a73)
+
+이 경우에 해당하지 않으면 앱 내의 WebPage가 탐색을 하면 안되기 떄문에 탐색을 취소하고 ActicleViewModel의 urlToOpen 속성을 업데이트 한다.
+
+맞춤형 NavigationDecider를 설정했으니 이를 사용하기 위해 웹페이지를 설정해야 한다.
+
+![스크린샷 2025-06-25 오후 1 22 42](https://github.com/user-attachments/assets/4f80865b-9d5f-439a-ba6c-15e653b21ede)
+
+ArticleViewModel로 돌아가서 새 NavigationDecider와 urlToOpen 속성을 만든다.
+
+앞서 지정한 정책을 사용하도록 WebPage에서 NavigationDecider를 받도록 업데이트 한다.
+
+![스크린샷 2025-06-25 오후 1 26 00](https://github.com/user-attachments/assets/2b81e15f-ce1e-40eb-9e63-ba232a6648d9)
+
+ArticleView에서 모델의 urlToOpen 속성변경을 확인할때 속성이 nil이 아닌 경우 탐색이 취소되었음을 알 수 있다.
+
+SwiftUI Enviroment 값인 openURL을 사용하여 기본 브라우저에서 URL을 열도록 한다.
+
+## 8. Customize web content interaction
+
+사용자가 웹 콘텐츠와 상호작용 하는 방법을 알아보자
+
+### configuring scrolling behavior
+
+먼저 웹뷰가 수직으로만 바운싱 하도록 스크롤링을 구성해보자
+
+![스크린샷 2025-06-25 오후 1 33 30](https://github.com/user-attachments/assets/62603b4f-aa9a-4ebb-b7da-1d83828d6698)
+
+표준 scrollBounceBehavior를 사용한다.
+
+콘텐츠가 뷰보다 큰 경우에만 수평 축이 바운싱 되도록 구현하려면 basedOnSize 값을 설정한다.
+
+![스크린샷 2025-06-25 오후 1 40 22](https://github.com/user-attachments/assets/14fa508d-d6ea-4f51-8f4f-5e4134b46028)
+
+visionOS에 추가된 look to scrollrl은 단일 modifier로 쉽게 구성할 수 있다.
+
+![스크린샷 2025-06-25 오후 1 40 22](https://github.com/user-attachments/assets/0d5db826-8080-4ab9-ba5a-0360fbbf3cc6)
+
+새 webViewScrollInputBehavior modifier를 사용할때 visionOS의 WebVIew는 new look ScrollInputKind를 지원한다.
+
+기본적으로 비활성화 상태인데 앱에서 활성화 하려면 단일 modifier를 사용하고 look kind에 대해 활성화 되도록 설정한다.
+
+### Enabling find-in-page
+
+사용자가 문서를 쉽게 검색할 수 있도록 페이지 내 찾기 기능을 지원할 수 있다.
+
+![스크린샷 2025-06-25 오후 1 48 23](https://github.com/user-attachments/assets/385e07ec-d26f-47a8-a338-99cba760d532)
+
+기존의 findNavigator modifier는 WebView와 완벽하게 작동하므로 간단하게 페이지 내 찾기 기능 지원을 추가할 수 있다.
+
+상단바에 탐색 버튼까지 추가해준다.
+
+![스크린샷 2025-06-25 오후 1 50 46](https://github.com/user-attachments/assets/b15c635f-7d30-4f2a-92c3-79643e228edd)
+
+iOS 및 iPadOS에서는 찾기 탐색기가 화면 키보드에 표시되거나 웹뷰 하단에 표시된다.
+
+![스크린샷 2025-06-25 오후 1 51 36](https://github.com/user-attachments/assets/ce968f4c-1f7e-4d11-adcd-86fcde48df4b)
+
+macOS 및 visionOS에서는 웹 뷰 상단에 표시된다.
+
+### scrolling to a position
+
+더 나은 접근성을 위해 스크롤링을 개선해보자
+
+문서를 탐색하는 또 다른 쉬운 방법은 사이드바에서 섹션을 선택하고 웹 뷰가 해당 섹션으로 스크롤되도록 하는 것이다.
+
+웹뷰의 스크롤 위치를 선택된 섹션과 동기화해야 사용자가 현재 위치를 알 수 있다.
+
+![스크린샷 2025-06-25 오후 1 55 56](https://github.com/user-attachments/assets/5bd5a75c-777e-47d5-89f6-0a5358892ccd)
+
+위처럼 사이드바에서 Transportation을 선택했을때 해당 섹션으로 이동한다.
+
+![스크린샷 2025-06-25 오후 1 57 25](https://github.com/user-attachments/assets/1b2f11ca-b914-42c2-9086-65bcdc4b27b7)
+
+앞서 설명한 callJavaScript를 사용할건데 이번에는 인수로 구성된 딕셔너리를 제공한다.
+
+이 인수의 키값은 JavaScript에서 로컬변수로 표시되며 그 값은 JavScript 값으로 변환된다.
+
+![스크린샷 2025-06-25 오후 2 00 28](https://github.com/user-attachments/assets/4bfe810a-d11d-45cd-b31f-b13bf2640cce)
+
+View로 돌아와서 스크롤 위치와 섹션을 제어하기 위해 State를 추가한다.
+
+WebView에 스크롤 위치를 연결하려면 새로운 webViewScrollPosition modifier를 사용한다.
+
+이제 스크롤 위치에서 scrollTo를 사용하고 섹션의 계산된 위치를 전달하면 섹션이 변경될 떄마다 스크롤 위치를 설정할 수 있다.
+
+사이드바를 사용하여 특정 섹션으로 스크롤 할 수 있으니 스크롤 시 사이드바도 업데이트해보자.
+
+![스크린샷 2025-06-25 오후 2 04 39](https://github.com/user-attachments/assets/ced0950f-5cb3-4a99-8714-136ab88bd9d3)
+
+새로운 webViewOnScrollGeometryChange modifier를 사용하자
+
+contentOffset 또는 크기와 같은 WebView의 스크롤 Geometry가 변경될 때마다 해당 modifier는 제공된 변경을 적용하고 변환된 값이 변경되면 클로저를 호출한다. 
+
+클로저 내에서 새로운 스크롤이 오프셋에 가장 가까운 섹션을 계산하고 선택된 섹션을 업데이트 한다.
+
+### 자료출처
+
+https://developer.apple.com/kr/videos/play/wwdc2025/231/
 
 
 
