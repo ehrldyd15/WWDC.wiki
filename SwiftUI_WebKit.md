@@ -13,10 +13,20 @@
 
 웹페이지의 변경사항을 상단 네비게이션바 Title에 표시한다.
 
-WebPage는 웹 콘텐츠를 나타내는 새로운 Observable 클래스로 Swift와 SwiftUI와 완벽하게 동작하도록 설계되어있다.
+WebPage는 웹 콘텐츠를 나타내는 새로운 Observable 클래스로 Swift와 SwiftUI는 완벽하게 동작하도록 설계되어있다.
+
+아래는 WebPage를 사용하여 웹 콘텐츠를 로드하는 3가지 방법이다.
+
+
+![스크린샷 2025-06-25 오전 10 40 23](https://github.com/user-attachments/assets/fb7492c2-d086-4ada-bb05-4deefc19d776)
 
 
 
+WebPage에 원격 URL을 로드 이는 load API와 URL요청으로 처리
+
+HTML 문자열과 기본 URL을 API에 제공하여 HTML 콘텐츠를 직접 로드
+ 
+WebPage는 웹 아카이브 데이터와 같은 다양한 유형의 데이터를 직접 로드하는 것도 지원한다.
 
 
 
