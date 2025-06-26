@@ -90,15 +90,80 @@ https://github.com/user-attachments/assets/2a751987-5078-4836-96fa-e3a357f7c8f3
 
 대화 상자도 해당되는 버튼에서 자동으로 확장되며 나타난다.
 
-
-
-
-
 ## Toolbars
+
+![스크린샷 2025-06-26 오후 2 41 10](https://github.com/user-attachments/assets/0e098b96-ad69-4b05-850c-4e63b79b4acb)
+
+ToolbarSpacer API를 활용하여 Item들을 그룹화할 수 있다.
+
+![스크린샷 2025-06-26 오후 2 48 13](https://github.com/user-attachments/assets/84443498-697f-400c-b5c5-975312bb65b4)
+
+하단 바텀시트에서 ToolbarSpacer를 .flexible로 유연한 공간을 만들 수 있다.
+
+![스크린샷 2025-06-26 오후 2 52 42](https://github.com/user-attachments/assets/e007d10d-3848-401b-8646-12d2b2059323)
+
+sharedBackgroundVisibility를 사용하여 항목을 알맞은 그룹으로 배경없이 분류할 수 있다.
+
+![스크린샷 2025-06-26 오후 2 55 29](https://github.com/user-attachments/assets/4c701a54-e2c8-4a66-9ed8-d856f39a7bad)
+
+.badge API 한줄로 Badge도 만들 수 있다.
+
+![스크린샷 2025-06-26 오후 2 57 50](https://github.com/user-attachments/assets/31d52cdd-0f8e-47a5-92a2-153fba0ce325)
+
+일일반적으로 모노크롬 렌더링은 앱의 콘텐츠를 강조하고 가독성을 유지해 준다.
+
+![스크린샷 2025-06-26 오후 3 01 45](https://github.com/user-attachments/assets/099a9bbe-f77c-4688-b060-bff4c08710ff)
+
+tint를 사용하여 아이콘의 색갈을 입힐 수 있지만 모노크롬 렌더링을 사용하면 시각 효과뿐 아니라 의미도 전달할 수 있다.
+
+https://github.com/user-attachments/assets/ae01acbf-9b77-40a8-bff2-40b79cc77cb1
+
+가독성을 유지해주는 자동스크롤 에지 효과는 시스템 툴바 아래의 콘텐츠에 블러효과를 제공한다.
+
+![스크린샷 2025-06-26 오후 3 08 43](https://github.com/user-attachments/assets/b0c0d6a3-de37-4d6c-911a-33266d6c043c)
+
+하지만 위 처럼 뒤에 추가배경 혹은 쉐도우 효과가 있을 경우 간섭을 피하기 위해 효과를 반드시 삭제해야 한다. 
 
 ## Search
 
+### Search in the toolbar
+
+![스크린샷 2025-06-26 오후 3 32 39](https://github.com/user-attachments/assets/eaa0517b-2981-4e5c-9a9d-93952f7aeb82)
+
+상단 후행에 검새바가 있는데 Liquid Glass위에 올라가있으며 이 위치에 검색바가 있으면 앱의 콘텐츠가 최대한 검색 가능하도록 해야 한다.
+
+![스크린샷 2025-06-26 오후 3 34 21](https://github.com/user-attachments/assets/009a044e-0015-4f78-886e-3fc9dc24ea42)
+
+NavigationSplitView에 serchable modifier를 적용하는 것은 검색이 NavigationSplitView 전체에 적용되었다는 의미이다.
+
+https://github.com/user-attachments/assets/52a0af9d-8fe1-43de-831d-b449fafbcb01
+
+하단의 검색버튼이 활성화됨과 동시에 키보드 위로 옮겨지며 크기가 확장된다.
+
+이처럼 검색바를 네비게이션 영역에서 최소화 하고 싶다면 searchToolbarBehavior를 사용하면 된다.
+
+### Search as a page
+
+다중탭 검색은 대표적으로 건강앱이 있는데
+
+![스크린샷 2025-06-26 오후 3 56 58](https://github.com/user-attachments/assets/bc921cca-0cd5-497c-b677-880c16303cc9)
+
+특특정 탭을 선택하고 검색을 누르면
+
+![스크린샷 2025-06-26 오후 3 57 09](https://github.com/user-attachments/assets/cb0b11db-c8a0-4f69-99fc-b9fd61646663)
+
+위 처럼 연관된 검색리스트를 볼 수 있으며 검색바를 누르면 키보드가 올라온다.
+
 ## Controls
+
+![스크린샷 2025-06-26 오후 4 04 41](https://github.com/user-attachments/assets/d4c129f1-4700-4dc5-b410-8bb3394e6499)
+
+버튼에 glass button style 추가
+
+https://developer.apple.com/kr/videos/play/wwdc2025/323/ 
+
+15:47
+
 
 ## Liquid Glass effects
 
