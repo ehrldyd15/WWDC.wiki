@@ -52,6 +52,42 @@ tabViewBottomAccessory를 탭바위에 배치했다. tapBarMinimizeBehavior에 �
 
 ### Sheets
 
+![스크린샷 2025-06-26 오후 2 08 18](https://github.com/user-attachments/assets/db048ec5-f46f-4398-8ba7-3a9d9bc3bdfd)
+
+iOS26 부터는 시트는 기본적으로 Liquid Glass 배경과 함꼐 삽입된다.
+
+![스크린샷 2025-06-26 오후 2 09 47](https://github.com/user-attachments/assets/e7a11036-5c74-4e97-8f29-5ce9efbc9228)
+
+높이가 낮으면 하단 에지가 디스플레이의 아래 둥근 모서리에 자리한다.
+
+![스크린샷 2025-06-26 오후 2 09 58](https://github.com/user-attachments/assets/42438a59-70fe-49f8-91c8-b9e27417ea09)
+
+중간 높이일떄 Liquid Glass 상태에서 화면 중간에 위치한다
+
+![스크린샷 2025-06-26 오후 2 10 02](https://github.com/user-attachments/assets/a17d2473-e950-4eee-add1-a37bad937eb5)
+
+전체시트로 전환될떄 Liquid Glass 효과가 점점 사라지며 화면 끝에 위치한다.
+
+![스크린샷 2025-06-26 오후 2 16 21](https://github.com/user-attachments/assets/9fc7a643-9f6e-4ca3-abbe-b8958b365349)
+
+기존에는 PresentationBackground를 사용하여 맞춤형 배경을 시트에 적용했었는데 iOS26부터는 presentationDetents를 사용해보자.
+
+다음은 다양한 시트의 종류에 대하여 알아보자
+
+
+https://github.com/user-attachments/assets/262faa33-50fd-4b2e-9152-ee1f5f7939de
+
+
+
+https://github.com/user-attachments/assets/498af3bc-e9e7-407d-a846-627607e5ae7d
+
+
+https://github.com/user-attachments/assets/2a751987-5078-4836-96fa-e3a357f7c8f3
+
+
+
+
+
 
 
 ## Toolbars
