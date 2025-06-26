@@ -154,17 +154,22 @@ https://github.com/user-attachments/assets/52a0af9d-8fe1-43de-831d-b449fafbcb01
 
 위 처럼 연관된 검색리스트를 볼 수 있으며 검색바를 누르면 키보드가 올라온다.
 
-## Controls
-
-![스크린샷 2025-06-26 오후 4 04 41](https://github.com/user-attachments/assets/d4c129f1-4700-4dc5-b410-8bb3394e6499)
-
-버튼에 glass button style 추가
-
-https://developer.apple.com/kr/videos/play/wwdc2025/323/ 
-
-15:47
-
-
 ## Liquid Glass effects
 
-## Next steps 
+![스크린샷 2025-06-26 오후 4 37 50](https://github.com/user-attachments/assets/067087b3-927c-4404-a855-c505dea85e20)
+
+glassEffect 효과에 의해서 라벨의 배경색이 맞춰진다. 
+
+![스크린샷 2025-06-26 오후 4 44 39](https://github.com/user-attachments/assets/79bcab38-b34a-4e77-93d5-7dc87334af81)
+
+GlassEffectContainer로 확장된 배지 스택의 각뷰가 Glass 효과를 받는다.
+
+https://github.com/user-attachments/assets/7dd419be-ab31-43ab-969c-fcb430542133
+
+그러나 Glass 효과를 받는 뷰는 자신보다 더 큰 영역의 콘텐츠를 샘플링해서 효과를 부여하는데
+
+Glass 뷰 끼리는 콘텐츠를 샘플링할 수 없다.
+
+### 자료출처 
+
+https://developer.apple.com/kr/videos/play/wwdc2025/323/
