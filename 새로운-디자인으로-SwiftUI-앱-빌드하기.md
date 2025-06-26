@@ -4,6 +4,8 @@
 
 NavigationSplitView, TabView, Sheets 등이 Liquid Glass design을 위하여 조정되었다.
 
+### NavigationSplitView
+
 ![스크린샷 2025-06-26 오전 10 08 56](https://github.com/user-attachments/assets/43b45004-0461-4db2-98b2-4a1b23e54c5d)
 
 NavigationSplitView 콘텐츠 위에 Liquid Glass 사이드바가 떠있는데 사진이 잘려보인다.
@@ -19,6 +21,8 @@ backgroundExtensionEffect modifier를 사용하면 뷰가 잘림현상 없이 �
 ![스크린샷 2025-06-26 오전 10 14 39](https://github.com/user-attachments/assets/eab620cd-4b2d-4c9a-8a25-458c36adf00f)
 
 사이드바 반대편의 Inspector는 더 섬세한 레이어로 콘텐츠를 보여준다.
+
+### TabView
 
 ![스크린샷 2025-06-26 오전 10 17 53](https://github.com/user-attachments/assets/2e6a5160-77f7-40d9-b5ff-5c33b2223002)
 
@@ -45,6 +49,9 @@ tabViewBottomAccessory를 탭바위에 배치했다. tapBarMinimizeBehavior에 �
 ![스크린샷 2025-06-26 오전 10 34 14](https://github.com/user-attachments/assets/6ebbc9e3-af7a-4b8c-80e9-d6e0a91462d5)
 
 환경변수를 tabViewBottomAccessoryPlacement로 적용하여면 탭바 축소시 악세서리의 콘텐츠를 조정한다.
+
+### Sheets
+
 
 
 
