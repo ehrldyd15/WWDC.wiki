@@ -74,17 +74,21 @@ iOS26 부터는 시트는 기본적으로 Liquid Glass 배경과 함꼐 삽입�
 
 다음은 다양한 시트의 종류에 대하여 알아보자
 
-
 https://github.com/user-attachments/assets/262faa33-50fd-4b2e-9152-ee1f5f7939de
 
+시트는 해당 버튼에서 바로 확장되어 나타난다.
 
+뷰가 확장되며 프레젠테이션 되게 하려면 matchedTransitionSource로 만들고
+
+SheetContent를 navigationTransition으로 표시하자
 
 https://github.com/user-attachments/assets/498af3bc-e9e7-407d-a846-627607e5ae7d
 
+시트와 마찬가지로 메뉴나, 알림, 팝오버 등도 Liquid Glass 제어 기능에서 잘 동작한다.
 
 https://github.com/user-attachments/assets/2a751987-5078-4836-96fa-e3a357f7c8f3
 
-
+대화 상자도 해당되는 버튼에서 자동으로 확장되며 나타난다.
 
 
 
